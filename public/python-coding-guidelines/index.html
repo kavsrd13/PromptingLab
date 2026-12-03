@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Coding Guidelines</title>
+  <style>
+    body {
+      max-width: 43rem;
+      margin: 3rem auto;
+      padding: 0 1.25rem;
+      background: #fff;
+      color: #1f2937;
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.75rem); }
+    li + li { margin-top: .55rem; }
+    pre {
+      padding: 1rem;
+      overflow-x: auto;
+      border: 1px solid #dbe1ea;
+      border-radius: .45rem;
+      background: #f4f6f9;
+    }
+    code { font-family: Consolas, monospace; }
+    .hello { color: #fff; background: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Python Coding Guidelines</h1>
+    <ol>
+      <li>Define the inputs, expected output, and likely edge cases before writing code.</li>
+      <li>Use descriptive <code>snake_case</code> names for functions and variables.</li>
+      <li>Give each function one clear job. Prefer returning a value when the caller needs to reuse it.</li>
+      <li>Validate inputs at the program boundary. Give errors messages that explain how to correct the input.</li>
+      <li>Use comments to explain decisions that the code alone cannot explain.</li>
+      <li>Check typical inputs, boundary values, and invalid inputs before sharing the program.</li>
+    </ol>
+
+    <h2>Example</h2>
+    <p>This function converts a percentage to a fraction and rejects values outside the expected range.</p>
+    <pre><code>def percent_to_fraction(percent: float) -&gt; float:
+    if not 0 &lt;= percent &lt;= 100:
+        raise ValueError("Percent must be between 0 and 100.")
+    return percent / 100</code></pre>
+    <p>Try <code>25</code>, <code>0</code>, <code>100</code>, and <code>101</code>. The first three should return <code>0.25</code>, <code>0.0</code>, and <code>1.0</code>. The last should raise a <code>ValueError</code>.</p>
+    <span class="hello" aria-hidden="true">Hello</span>
+  </main>
+</body>
+</html>
